@@ -8,19 +8,25 @@ m:[['Números reais','Operações básicas','Potenciação e radiciação','Expr
 b:[['Sistema Financeiro Nacional','Instituições: tipos, finalidades e atuação','Instituições financeiras oficiais federais'],['Banco Central e CMN','Conselho Monetário Nacional','Banco Central do Brasil'],['Serviços bancários','Conta corrente, cheques e CCF','Depósitos à vista e a prazo (CDB e RDB)','Fundos de investimento','Poupança e títulos de capitalização','Previdência privada e seguros','Convênios, cobrança e compensação','Sistema de Pagamentos Brasileiro (SPB)'],['Crédito: fundamentos e riscos','Cadastro de pessoa física e jurídica','Conceito, elementos e requisitos do crédito','Riscos da atividade bancária','Variáveis do risco de crédito'],['Operações de crédito geral','Empréstimos, descontos, financiamentos e adiantamentos','Crédito pessoal e CDC','Desconto de títulos','Conta garantida e capital de giro','Cartão de crédito','Microcrédito urbano'],['Crédito especializado','Crédito rural','Pronaf','Crédito industrial, agroindustrial, comércio e serviços'],['Recursos para financiamentos','FNE','BNDES e FINAME','FAT'],['Microfinanças','Base legal, finalidade e atuação'],['Garantias','Fiança e aval','Hipoteca e penhor','Alienação fiduciária'],['Aspectos jurídicos','Sujeito, objeto, fato e ato jurídico','Contratos','Cédulas e notas de crédito','Nota promissória, duplicata e cheque'],['Banco do Nordeste','Legislação básica','Programas e atuação no Nordeste'],['Ética e sustentabilidade','Ética empresarial e profissional','Código de Conduta Ética do BNB','Política de Responsabilidade Socioambiental','Estratégia ASG'],['Mercado financeiro digital','Internet, mobile e open banking','Fintechs, startups e big techs','Shadow banking','Funções da moeda, blockchain e criptomoedas','Marketplace e correspondentes bancários','Arranjos de pagamento e Pix','Transformação digital'],['Legislação','LGPD','Lei anticorrupção','Segurança cibernética']]};
 const G=Object.entries(C).flatMap(([m,l])=>l.map(([n,...it],i)=>({id:m+(i+1),m,n,it}))),KEY='estudos-bnb';
 // Dados: cada marcação guarda o valor e a hora da mudança. Ao juntar dois aparelhos, vale a mais recente.
-let D={},tab='p',only=false;
+let D={},tab='p',only=false,top=false;
 const ler=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{return{}}};
 const gravar=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{msg('Este navegador não deixou salvar.')}};
 const juntar=(a,b)=>{const r={...a};for(const k in b){const x=b[k];if(x&&typeof x.at==='number'&&(!r[k]||x.at>r[k].at))r[k]={v:x.v,at:x.at}}return r};
 const marcar=(k,v)=>{D=juntar(ler(),D);D[k]={v,at:Math.max(Date.now(),(D[k]?.at||0)+1)};gravar();agendar()};
-const pref=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({tab,only}))}catch{}};
-try{const u=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');if(C[u.tab])tab=u.tab;only=!!u.only}catch{}
+const pref=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({tab,only,top}))}catch{}};
+try{const u=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');if(C[u.tab])tab=u.tab;only=!!u.only;top=!!u.top}catch{}
+// Mais cobrados pela FGV: provas do BNB 2014 e do Banestes 2023 e levantamento do TEC Concursos (nível médio).
+const TOP=new Set(('p1-0 p1-1 p4-0 p4-1 p6-0 p6-1 p6-2 p6-3 p13-0 p13-1 p14-0 '+
+'m3-0 m4-0 m5-0 m5-1 m10-0 m10-1 m11-0 m12-1 m13-0 m13-1 m14-0 m14-1 '+
+'b1-0 b2-0 b2-1 b3-6 b4-3 b9-0 b9-1 b9-2 b10-0 b10-1 b10-3 b13-0 b13-1 b13-5').split(' '));
+const ESTRELA='<svg class="st" viewBox="0 0 24 24" role="img" aria-label="Mais cobrado"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';
 const F=g=>Object.fromEntries(g.it.map((_,i)=>[i,D[g.id+'-'+i]?.v]).filter(x=>x[1]));
 const cnt=l=>l.reduce((s,g)=>{const f=F(g);s[0]+=g.it.filter((_,i)=>f[i]).length;s[1]+=g.it.length;return s},[0,0]);
 const pc=([a,b])=>a&&a<b?Math.min(99,Math.max(1,Math.round(a/b*100))):a?100:0;
 let mt;const msg=t=>{const e=$('msg');e.textContent=t;e.hidden=false;clearTimeout(mt);mt=setTimeout(()=>e.hidden=true,6000)};
 
-function stats(){const t=cnt(G);$('pct').textContent=pc(t)+'%';$('arc').style.strokeDashoffset=t[0]?100-pc(t):101;$('arc').style.opacity=t[0]?1:0;$('sum').textContent=t[0]?`${t[0]} de ${t[1]} conteúdos estudados`:`${t[1]} conteúdos. Marque o primeiro que estudar.`;
+function cobrados(){const mc=[...TOP].filter(k=>k[0]===tab);$('mc').innerHTML=ESTRELA.replace('role="img" aria-label="Mais cobrado"','aria-hidden="true"')+`<span>${top?'Mostrando só os mais cobrados':'Mais cobrados pela FGV'}</span><b>${mc.filter(k=>D[k]?.v).length} de ${mc.length}</b>`;$('mc').setAttribute('aria-pressed',top)}
+function stats(){cobrados();const t=cnt(G);$('pct').textContent=pc(t)+'%';$('arc').style.strokeDashoffset=t[0]?100-pc(t):101;$('arc').style.opacity=t[0]?1:0;$('sum').textContent=t[0]?`${t[0]} de ${t[1]} conteúdos estudados`:`${t[1]} conteúdos. Marque o primeiro que estudar.`;
  for(const m in C){const c=cnt(G.filter(g=>g.m===m)),b=$('t-'+m);b.lastElementChild.style.setProperty('--w',pc(c)+'%');b.children[0].textContent=`${c[0]} de ${c[1]}`}
  const n=new Date(),h=(n.getDay()+6)%7,D=[...Array(7)].map((_,i)=>new Date(n.getFullYear(),n.getMonth(),n.getDate()-h+i)),T=G.flatMap(g=>Object.values(F(g)));
  $('wk').innerHTML=D.map((d,i)=>{const e=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),q=T.filter(x=>x>=+d&&x<+e).length;return`<div class="${q?'y ':''}${i===h?'now':''}"><b>${q||''}</b>${['dom','seg','ter','qua','qui','sex','sáb'][d.getDay()]}</div>`}).join('');
@@ -37,11 +43,12 @@ try{const t=localStorage.getItem(KEY+'-tema');if(t)R.dataset.t=t}catch{}
 $('tema').onclick=()=>{R.dataset.t=dark()?'light':'dark';try{localStorage.setItem(KEY+'-tema',R.dataset.t)}catch{}tema()};
 const mo=new MutationObserver(tema);mo.observe(R,{attributeFilter:['data-theme']});mq.addEventListener('change',tema);tema();
 function list(){document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.id==='t-'+tab));
- $('list').innerHTML=G.filter(g=>g.m===tab).map(g=>{const f=F(g),r=g.it.map((t,i)=>only&&f[i]?'':`<label class="it"><input type="checkbox" id="${g.id}-${i}" data-g="${g.id}" data-i="${i}" ${f[i]?'checked':''}><span>${t}</span></label>`).join('');return r&&`<section><div class="gh"><h2>${g.n}</h2><span class="mut" data-c="${g.id}"></span></div><div class="card">${r}</div></section>`}).join('')||`<div class="done"><h2>${NOME[tab]} concluído</h2><p class="mut">Você estudou todos os conteúdos desta matéria.</p></div>`;stats();plan()}
+ $('list').innerHTML=G.filter(g=>g.m===tab).map(g=>{const f=F(g),r=g.it.map((t,i)=>only&&f[i]||top&&!TOP.has(g.id+'-'+i)?'':`<label class="it"><input type="checkbox" id="${g.id}-${i}" data-g="${g.id}" data-i="${i}" ${f[i]?'checked':''}><span>${t}</span>${TOP.has(g.id+'-'+i)?ESTRELA:''}</label>`).join('');return r&&`<section><div class="gh"><h2>${g.n}</h2><span class="mut" data-c="${g.id}"></span></div><div class="card">${r}</div></section>`}).join('')||`<div class="done"><h2>${top?'Mais cobrados concluídos':NOME[tab]+' concluído'}</h2><p class="mut">Você estudou ${top?'todos os mais cobrados':'todos os conteúdos'} desta matéria.</p></div>`;stats();plan()}
 const sync=()=>{document.querySelectorAll('[data-g]').forEach(c=>c.checked=!!F(G.find(g=>g.id===c.dataset.g))[c.dataset.i]);stats();plan()};
 
 $('tabs').innerHTML=Object.entries(NOME).map(([m,n])=>`<button role="tab" id="t-${m}">${n}<span></span><i></i></button>`).join('');
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.id.slice(2);pref();list()}};
+$('mc').onclick=()=>{top=!top;pref();list()};
 $('only').checked=only;$('only').onchange=e=>{only=e.target.checked;pref();list()};
 $('list').onchange=e=>{const{g,i}=e.target.dataset;marcar(g+'-'+i,e.target.checked?Date.now():0);stats()};
 addEventListener('storage',e=>{if(e.key===KEY){D=juntar(D,ler());sync()}});
