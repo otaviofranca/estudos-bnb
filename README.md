@@ -3,6 +3,8 @@
 PWA para acompanhar os estudos do concurso de Analista Bancário do Banco do Nordeste.
 
 - 110 conteúdos de Português, Matemática e Conhecimentos Bancários, com base no edital de 2024
+- Aba com os conteúdos de TI da Caixa e do Banco do Brasil
+- Selo nos conteúdos que caem nos três concursos
 - Estrela nos conteúdos mais cobrados pela FGV
 - Evolução por matéria e por dia
 - Grade semanal com duas disciplinas por dia
