@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Estudos BNB</title>
+<meta name="description" content="Acompanhamento de estudos para Analista Bancário do Banco do Nordeste.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ee">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Estudos BNB">
+<link rel="stylesheet" href="style.css"></head><body><div class="pg">
+
+<aside><div class="tot"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle id="arc" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="100"/></svg><b id="pct">0%</b></div>
+<div><h1>Estudos BNB</h1><p id="sum" class="mut"></p></div></div>
+<div class="wk" id="wk" aria-label="Conteúdos estudados nesta semana"></div>
+<section class="plan"><h2>Vou estudar</h2><div class="gr" id="gr"></div><p class="mut" style="margin-top:10px">Toque em um espaço para escolher a disciplina.</p></section>
+<div class="links"><button class="lk" id="sinc">Sincronizar aparelhos</button><button class="lk" id="inst" hidden>Instalar aplicativo</button></div></aside>
+
+<main><div class="tabs" role="tablist" id="tabs"></div><div class="bar"><button id="tema"></button><label class="only">Só o que falta<input type="checkbox" role="switch" id="only"></label></div><div id="list"></div>
+<p class="mut" style="margin:26px 6px 0">Conteúdos do edital de 2024. Atualize quando o novo edital sair.</p></main></div>
+<div id="msg" role="status" hidden></div>
+
+<dialog id="dl" aria-labelledby="dlt"><form id="fs"><h2 id="dlt">Sincronizar aparelhos</h2>
+<div id="off"><p class="mut">Suas marcações ficam em um Gist secreto da sua conta do GitHub. Faça isto uma vez em cada aparelho.</p>
+<ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Estudos%20BNB" target="_blank" rel="noopener">Abra o GitHub e gere uma chave</a>, só com a permissão <b>gist</b>.</li><li>Copie a chave e cole aqui.</li></ol>
+<label for="chave">Chave do GitHub</label><input id="chave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ghp_...">
+<p class="mut" style="margin-top:10px">A chave fica salva só neste navegador. Não use em aparelho de outra pessoa.</p></div>
+<div id="on" hidden><p id="ont"></p></div><p id="fe" class="er-t" role="alert"></p>
+<div class="ac"><button class="pr" id="go">Conectar</button><button type="button" id="sair" hidden>Desconectar</button><button type="button" id="fecha">Fechar</button></div></form></dialog>
+<script src="app.js"></script></body></html>
