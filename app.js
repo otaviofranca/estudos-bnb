@@ -89,6 +89,8 @@ $('fs').onsubmit=async e=>{e.preventDefault();const nova=!get(KC);if(nova){const
  if(nova&&get(KP)){set(KC,'');estado();$('fe').textContent='Sem internet. Tente de novo quando voltar.';return}
  $('chave').value='';$('dl').close();msg('Sincronizado.')};
 
+$('ved').onclick=()=>{$('de').showModal();$('de').scrollTop=0};$('fed').onclick=()=>$('de').close();
+
 let inst;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;$('inst').hidden=false});addEventListener('appinstalled',()=>$('inst').hidden=true);
 $('inst').onclick=async()=>{if(!inst)return;inst.prompt();await inst.userChoice;inst=null;$('inst').hidden=true};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

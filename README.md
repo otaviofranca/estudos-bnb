@@ -5,6 +5,7 @@ PWA para acompanhar os estudos do concurso de Analista Bancário do Banco do Nor
 - 110 conteúdos de Português, Matemática e Conhecimentos Bancários, com base no edital de 2024
 - Aba com os conteúdos de TI da Caixa e do Banco do Brasil
 - Selo nos conteúdos que caem nos três concursos
+- Lista completa do edital do BNB no rodapé
 - Estrela nos conteúdos mais cobrados pela FGV
 - Evolução por matéria e por dia
 - Grade semanal com duas disciplinas por dia
