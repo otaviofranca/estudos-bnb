@@ -45,7 +45,7 @@ dialog h2{font-size:21px;margin-bottom:10px}dialog ol{padding-left:20px;margin:1
 dialog label{display:block;font-size:14px;font-weight:600}#chave{width:100%;height:48px;margin-top:6px;padding:0 14px;border:1.5px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);font:16px Figtree,system-ui,sans-serif}
 .ac{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.ac button{min-height:46px;padding:0 20px;border:0;border-radius:13px;background:var(--soft);font-weight:600}.ac .pr{background:var(--acc);color:var(--on)}.er-t{color:light-dark(#a0492f,#e6a48f);font-size:14px;margin-top:10px}
 
-#ved,#fed{min-height:44px;padding:0 6px;border:0;background:none;color:var(--mut);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#ved{margin-left:17px}#ved::before{display:none}#fed{min-height:44px;padding:0 6px;border:0;background:none;color:var(--mut);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 #de{width:min(680px,calc(100% - 28px));padding-top:0;overscroll-behavior:contain}#de .dh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px 0 8px;background:var(--card)}#de h2{margin:0}
 #de details{border-top:1px solid var(--line)}#de .mut{margin-bottom:14px}#de summary{padding:15px 0;font-size:15px;font-weight:600;cursor:pointer}#de details p{margin:0 0 9px;font-size:15px;overflow-wrap:anywhere}#de details p:last-child{margin-bottom:20px}#de b{font-weight:500;color:var(--mut);margin-right:4px}
 #de .n1{font-weight:500}#de .n2{padding-left:16px}#de .n3{padding-left:32px}#de .n4{padding-left:48px}
